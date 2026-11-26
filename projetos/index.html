@@ -1,129 +1,159 @@
-<link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"><div class="projetos">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <div class="projetos__intro">
+   <section class="projetos">
 
-        <h2>O que eu faço?</h2>
-
-        <p>
-            Aqui você encontrará meus projetos em desenvolvimento web, experiências com tecnologia e soluções voltadas às rotinas fiscais e administrativas. Um espaço para conhecer meu trabalho, acompanhar minha evolução profissional e explorar como a tecnologia pode transformar ideias em soluções práticas.
-        </p>
-
-    </div>
-
-    <div class="projetos__area">
-
-    <div class="projetos__lista">
+    <!-- INTRODUÇÃO -->
+    <header class="projetos__intro">
+        <p class="projetos__eyebrow">Meus projetos</p>
 
         <div class="projetos__cabecalho">
-    <p class="projetos__titulo">
-        Projetos <span>e Serviços</span>
-    </p>
+            <h2 class="projetos__titulo">Projetos e <span>Serviços</span></h2>
 
-    <a href="#todos-projetos" class="projetos__ver-todos">
-        Ver todos os projetos <span>→</span>
-    </a>
-</div>
-
-        <div class="projetos__cards">
-
-            <!-- CARD BINGO -->
-            <div class="projeto__card">
-                <div class="projeto__imagem">
-                    <img
-                        src="img/bingo-uc2.png"
-                        alt="Projeto Bingo UC2"
-                    >
-                </div>
-
-                <div class="projeto__conteudo">
-                    <h3>🎱 Bingo Grupo 4 – Transforme-se</h3>
-                    <p>130 | SENAC</p>
-
-                    <span class="projeto__linha"></span>
-
-                    <a href="404.html" class="projeto__link">
-                        Ver mais <span>→</span>
-                    </a>
-                </div>
-            </div>
-
-
-            <!-- CARD UC4 -->
-            <div class="projeto__card">
-
-                <div class="projeto__imagem">
-                    <img
-                        src="img/Portifolio-u4-eq5.png"
-                        alt="Projeto UC4 - Desenvolvedor Front-End"
-                    >
-                </div>
-
-                <div class="projeto__conteudo">
-                    <h3>💻 UC4 – Desenvolvedor Front-End</h3>
-                    <p>Turma 130 | SENAC</p>
-
-                    <span class="projeto__linha"></span>
-
-                    <a
-                        href="https://portifolio-uc4.caiocesarc200.workers.dev/"
-                        target="_blank"
-                        class="projeto__link"
-                    >
-                        Ver projeto <span>→</span>
-                    </a>
-                </div>
-
-            </div>
-
+            <a href="#todos-projetos" class="projetos__ver-todos">
+                Ver todos os projetos <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
         </div>
+
+        <p class="projetos__descricao">
+            Aqui você encontra alguns dos meus projetos desenvolvidos durante minha jornada
+            no desenvolvimento web, além dos serviços que ofereço.
+        </p>
+    </header>
+
+    <!-- CARDS DOS PROJETOS -->
+    <div class="projetos__cards">
+
+        <!-- 1. PORTFÓLIO OFICIAL – TURMA 130 -->
+        <article class="projeto__card">
+            <div class="projeto__imagem">
+                <img src="img/Portifolio_Ofc_130.jpg" alt="Página inicial do portfólio oficial da Turma 130">
+            </div>
+
+            <div class="projeto__conteudo">
+                <span class="projeto__tag projeto__tag--coletivo">
+                    <i class="bi bi-people-fill" aria-hidden="true"></i> Projeto coletivo
+                </span>
+                <h3>Portfólio — Turma 130</h3>
+                <p>Site da turma reunindo informações, trajetória e projetos do curso.</p>
+                <!-- Troque o # pelo link do portfólio oficial -->
+                <a href="#" target="_blank" rel="noopener" class="projeto__link">
+                    Ver projeto <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </article>
+
+        <!-- 2. O ANALISTA -->
+        <article class="projeto__card">
+            <div class="projeto__imagem">
+                <img src="img/O_Analista.jpg" alt="Página do projeto O Analista – Arquivos de Vilões">
+            </div>
+
+            <div class="projeto__conteudo">
+                <span class="projeto__tag">
+                    <i class="bi bi-laptop" aria-hidden="true"></i> Projeto individual
+                </span>
+                <h3>O Analista — Arquivos de Vilões</h3>
+                <p>Uma página temática sobre um personagem fictício.</p>
+                <!-- Troque o # pelo link do projeto O Analista -->
+                <a href="#" target="_blank" rel="noopener" class="projeto__link">
+                    Ver projeto <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </article>
+
+        <!-- 3. BINGO -->
+        <article class="projeto__card">
+            <div class="projeto__imagem">
+                <img src="img/bingo-uc2.png" alt="Tela do projeto Bingo UC2">
+            </div>
+
+            <div class="projeto__conteudo">
+                <span class="projeto__tag">
+                    <i class="bi bi-laptop" aria-hidden="true"></i> Projeto acadêmico
+                </span>
+                <h3>Bingo Grupo 4 – Transforme-se</h3>
+                <p>Um jogo de bingo desenvolvido para o programa Transforme-se.</p>
+                <a href="404.html" class="projeto__link">
+                    Ver projeto <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </article>
+
+        <!-- 4. PORTFÓLIO DA EQUIPE – UC4 -->
+        <article class="projeto__card">
+            <div class="projeto__imagem">
+                <img src="img/Portifolio-u4-eq5.png" alt="Tela do portfólio da equipe UC4">
+            </div>
+
+            <div class="projeto__conteudo">
+                <span class="projeto__tag">
+                    <i class="bi bi-laptop" aria-hidden="true"></i> Projeto acadêmico
+                </span>
+                <h3>UC4 – Desenvolvedor Front-End</h3>
+                <p>Uma landing page moderna com foco em tecnologia.</p>
+                <a href="https://portifolio-uc4.caiocesarc200.workers.dev/" target="_blank" rel="noopener" class="projeto__link">
+                    Ver projeto <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </article>
 
     </div>
 
+    <!-- PAINEL DE SERVIÇOS -->
+    <aside class="projetos__servicos">
 
-    <!-- SERVIÇOS FICA AQUI -->
-    <div class="projetos__servicos">
-
-    <div class="projetos__servicos-header">
-        <span class="servicos__titulo-icone">▣</span>
-
-        <div>
-            <h3>Serviços</h3>
-            <p>Soluções sob medida para o seu projeto</p>
+        <div class="projetos__servicos-header">
+            <i class="bi bi-grid servicos__titulo-icone" aria-hidden="true"></i>
+            <div>
+                <h3>Serviços</h3>
+                <p>Soluções sob medida para o seu projeto</p>
+            </div>
         </div>
+
+        <a href="#fiscal" class="servico">
+            <span class="servico__icone"><i class="bi bi-calculator" aria-hidden="true"></i></span>
+            <span class="servico__texto">
+                <strong>Rotinas Fiscais e Administrativas</strong>
+                <small>Organização de documentos e apoio às rotinas fiscais e administrativas, com foco em agilidade e precisão.</small>
+            </span>
+        </a>
+
+        <a href="#landing" class="servico">
+            <span class="servico__icone"><i class="bi bi-code-slash" aria-hidden="true"></i></span>
+            <span class="servico__texto">
+                <strong>Desenvolvimento Web</strong>
+                <small>Criação de páginas responsivas e modernas com HTML, CSS, JavaScript e Bootstrap.</small>
+            </span>
+        </a>
+
+        <a href="#consultoria" class="servico">
+            <span class="servico__icone"><i class="bi bi-stars" aria-hidden="true"></i></span>
+            <span class="servico__texto">
+                <strong>Consultoria e Organização</strong>
+                <small>Apoio na organização de processos, informações e tarefas administrativas.</small>
+            </span>
+        </a>
+
+        <a href="contatos.html" class="servicos__botao">
+            Vamos conversar? <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+    </aside>
+
+    <!-- FAIXA DE CHAMADA -->
+    <div class="projetos__cta">
+        <i class="bi bi-rocket-takeoff projetos__cta-icone" aria-hidden="true"></i>
+
+        <div class="projetos__cta-texto">
+            <h3>Tem um projeto em mente?</h3>
+            <p>Vamos transformar suas ideias em realidade!</p>
+        </div>
+
+        <a href="contatos.html" class="projetos__cta-botao">
+            Contrate-me <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
     </div>
 
-    <a href="#fiscal" class="servico">
-        <span class="servico__icone">▤</span>
-
-        <span class="servico__texto">
-            <strong>Rotinas Fiscais e Administrativas</strong>
-            <small>Organização de documentos e apoio às rotinas fiscais e administrativas, com foco em agilidade e precisão.</small>
-        </span>
-    </a>
-
-    <a href="#landing" class="servico">
-        <span class="servico__icone">&lt;/&gt;</span>
-
-        <span class="servico__texto">
-            <strong>Desenvolvimento Web</strong>
-            <small>Criação de páginas responsivas e modernas com HTML, CSS, JavaScript e Bootstrap.</small>
-        </span>
-    </a>
-
-    <a href="#consultoria" class="servico">
-        <span class="servico__icone">✧</span>
-
-        <span class="servico__texto">
-            <strong>Consultoria e Organização</strong>
-            <small>Apoio na organização de processos, informações e tarefas administrativas.</small>
-        </span>
-    </a>
-
-    <a href="#contato" class="servicos__botao">
-        Vamos conversar? <span>→</span>
-    </a>
-
-</div>
-
-
+</section>
