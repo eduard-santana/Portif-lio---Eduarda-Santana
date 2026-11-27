@@ -20,10 +20,9 @@
 
 /* ========================= SEÇÃO ========================= */
 .contatos {
-    max-width: 1200px;
+    max-width: var(--largura-max);
     margin: 0 auto;
-    padding: 120px 40px 0;   /* espaço para o menu fixo não cobrir o título */
-    scroll-margin-top: 90px; /* ao clicar em "Contatos" no menu */
+    padding: var(--espaco-vertical) var(--espaco-lateral);
     color: var(--texto);
 }
 

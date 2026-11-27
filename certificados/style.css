@@ -1,23 +1,15 @@
-/* ========================= Padrão ========================= */
-.certificados {
-    min-height: 100vh;
-        padding: 55px 5.5% 35px;
-        color: #ffffff;
-        background:
-            radial-gradient(
-            circle at 90% 15%,
-            rgba(229, 28, 175, 0.10),
-            transparent 28%
-            ),
-        linear-gradient(135deg, #21134f, #160b3d 75%);
-    font-family: "DM Sans", sans-serif;
-}
-/* ========================= Anotação_Decoração ========================= */
 .certificados {
     position: relative;
+    max-width: var(--largura-max);
+    margin: 0 auto;
+    min-height: calc(100svh - 110px);
+    padding: var(--espaco-vertical) var(--espaco-lateral);
+    color: var(--branco);
+    font-family: var(--font-principal);
 }
 
-.certificados .certificados__anotacao {
+/* ========================= Anotação_Decoração ========================= */
+.certificados__anotacao {
     position: absolute;
     top: 35px;
     right: 8%;
@@ -32,7 +24,6 @@
     line-height: 0.95;
 
     transform: rotate(-7deg);
-    z-index: 2;
     pointer-events: none;
 }
 
@@ -43,65 +34,39 @@
     margin-left: -20px;
 }
 
-/* Evita que a anotação fique sobre os cards */
-.certificados__grid {
-    margin-top: 60px;
-}
-
-@media (max-width: 768px) {
-    .certificados__anotacao {
-        position: relative;
-        top: auto;
-        right: auto;
-        width: fit-content;
-        margin: 25px 15px 0 auto;
-    }
-
-    .certificados__grid {
-        margin-top: 20px;
-    }
-}
 /* ========================= Título ========================= */
-
 .certificados__intro h2 {
-    color: var(--rosa-principal);
-
-    font-size: 28px;
-
     margin-bottom: 8px;
+    color: var(--rosa-principal);
+    font-size: var(--fonte-titulo);
+    line-height: 1.1;
 }
+
 .certificados__intro h2 strong {
-     color: var(--branco);
+    color: var(--branco);
 }
+
 .certificados__intro p {
-    color: #E5E1F5;
-
-    font-size: 14px;
-
+    max-width: 600px;
     margin-bottom: 60px;
+    color: #E5E1F5;
+    font-size: var(--fonte-texto);
+    line-height: 1.6;
 }
-/* ========================= Grid dos Cards ========================= */
 
+/* ========================= Grid dos Cards ========================= */
+/* auto-fit: cabem quantos cards de no mínimo 300px a largura permitir.
+   Em telas grandes ficam 3 lado a lado; no celular, 1 por linha. */
 .certificados__cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 24px;
     align-items: stretch;
 }
 
 /* ========================= Cards ========================= */
-
-.certificados__cards {
-    .certificados__grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
-}
-
 .certificado__card {
-
-     position: relative;
+    position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -110,8 +75,8 @@
 
     background: rgba(13, 7, 43, 0.72);
     border: 1px solid #b91bba;
-    border-radius: 22px;
     border-bottom: 3px solid #e51caf;
+    border-radius: 22px;
 
     box-shadow: 4px 5px 0 rgba(229, 28, 175, 0.15);
 
@@ -121,8 +86,7 @@
         border-color 0.3s ease;
 }
 
-.certificado-card:hover {
-
+.certificado__card:hover {
     transform: translateY(-7px);
     border-color: #ff42d0;
     box-shadow:
@@ -130,10 +94,7 @@
         4px 5px 0 rgba(229, 28, 175, 0.22);
 }
 
-}
-
-/* ========================= Topo do Cards ========================= */
-
+/* ========================= Topo do Card ========================= */
 .certificado-card__topo {
     display: flex;
     align-items: center;
@@ -158,6 +119,14 @@
     border-radius: 13px;
 }
 
+.certificado-card__icone i {
+    transition: transform 0.3s ease;
+}
+
+.certificado__card:hover .certificado-card__icone i {
+    transform: scale(1.15);
+}
+
 .certificado-card__categoria {
     display: inline-block;
     max-width: 65%;
@@ -168,16 +137,15 @@
     border: 1px solid #9450d4;
     border-radius: 30px;
 
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     text-align: center;
     line-height: 1.3;
 }
 
 /* ========================= Informações ========================= */
-
-.certificado-card h2 {
+.certificado__card h2 {
     margin: 0 0 8px;
-    color: #ffffff;
+    color: var(--branco);
     font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.3;
@@ -187,14 +155,14 @@
 .certificado-card__instituicao {
     margin: 0 0 7px;
     color: #c9c1ed;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     line-height: 1.5;
 }
 
 .certificado-card__periodo {
     margin: 0 0 15px;
     color: #e4dcff;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     line-height: 1.5;
 }
 
@@ -205,71 +173,11 @@
     color: #d5cef2;
     border-top: 1px solid rgba(164, 111, 219, 0.55);
 
-    font-size: 0.82rem;
+    font-size: var(--fonte-pequena);
     line-height: 1.7;
 }
 
-
-/* ========================= Ícone - Graduação ========================= */
-.certificado__icone i {
-    color: var(--rosa-principal);
-    font-size: 1.5rem;
-    transition: transform 0.3s ease;
-}
-
-.certificado__card:hover .certificado__icone i {
-    transform: scale(1.15);
-}
-/* =========================
-   ÍCONE
-========================= */
-
-.certificado__icone {
-    width: 28px;
-    height: 28px;
-
-    color: #E51CAF;
-
-    font-size: 22px;
-
-    font-weight: bold;
-
-    margin-bottom: 5px;
-}
-
-
-/* ========================= Título Card ========================= */
-
-.certificado__card h3 {
-    color: white;
-
-    font-size: 15px;
-
-    line-height: 1.2;
-
-    margin-bottom: 10px;
-}
-
-
-/* =========================
-   TEXTO
-========================= */
-
-.certificado__card p {
-    color: #D8D3EA;
-
-    font-size: 10px;
-
-    line-height: 1.5;
-
-    flex: 1;
-}
-
-
-/* =========================
-   Link do Certificados
-========================= */
-
+/* ========================= Link do Certificado ========================= */
 .certificado-card__link {
     display: flex;
     align-items: center;
@@ -282,7 +190,7 @@
     color: #ff35ce;
     border-top: 1px solid rgba(164, 111, 219, 0.45);
 
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     font-weight: 700;
     text-decoration: none;
 
@@ -311,12 +219,13 @@
 .certificado-card__link:hover {
     color: #ffffff;
 }
+
 .certificado-card__link:hover span {
     background: #e51caf;
     transform: translateX(3px);
 }
-/* ========================= Botão ========================= */
 
+/* ========================= Botão ========================= */
 .certificados__botao {
     display: flex;
     align-items: center;
@@ -356,76 +265,40 @@
     transform: translateX(5px);
 }
 
+/* ========================= Celulares ========================= */
+@media (max-width: 768px) {
+    .certificados__anotacao {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: fit-content;
+        margin: 0 15px 20px auto;
+    }
+
+    .certificados__intro p {
+        margin-bottom: 25px;
+    }
+}
+
 @media (max-width: 480px) {
     .certificados__botao {
         min-width: 0;
         width: 100%;
     }
 }
-/* TABLETS */
-
-@media (max-width: 1100px) {
-    .certificados {
-        padding: 45px 4%;
-    }
-
-    .certificados__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-    }
-}
-
-/* CELULARES */
-
-@media (max-width: 600px) {
-    .certificados {
-        padding: 35px 5%;
-    }
-
-    .certificados__titulo {
-        margin-bottom: 25px;
-    }
-
-    .certificados__titulo h1 {
-        font-size: 2.5rem;
-    }
-
-    .certificados__titulo p {
-        font-size: 0.9rem;
-    }
-
-    .certificados__grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .certificado-card {
-        padding: 20px;
-        border-radius: 18px;
-    }
-
-    .certificado-card h2 {
-        font-size: 1.2rem;
-    }
-
-    .certificados__botao {
-        width: 100%;
-        min-width: 0;
-        margin-top: 28px;
-    }
-}
 
 /* ACESSIBILIDADE: MOVIMENTO REDUZIDO */
-
 @media (prefers-reduced-motion: reduce) {
-    .certificado-card,
+    .certificado__card,
+    .certificado-card__icone i,
     .certificado-card__link,
     .certificado-card__link span,
     .certificados__botao {
         transition: none;
     }
 
-    .certificado-card:hover,
+    .certificado__card:hover,
+    .certificado__card:hover .certificado-card__icone i,
     .certificados__botao:hover {
         transform: none;
     }

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todos os projetos | Eduarda Santana</title>
+    <meta name="description" content="Todos os projetos de Eduarda Santana: desenvolvimento web, Python, trabalhos acadêmicos e coletivos.">
+
+    <!-- Fontes e ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="icon" type="image/png" href="../img/logoE_S.png">
+
+    <!-- CSS: o ../ sobe uma pasta, porque esta página fica dentro de todos-projetos/ -->
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../projetos/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-pagina="todos-projetos">
+
+    <!-- ================= MENU ================= -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar__inner">
+
+            <a href="../index.html" class="navbar__brand">
+                <span class="navbar__brand-icon">
+                    <span>E</span>
+                    <b>/</b>
+                    <span>S</span>
+                </span>
+            </a>
+
+            <div class="navbar__tabs" id="navTabs">
+                <a href="../index.html#hero" class="navbar__tab">
+                    <i class="fa-solid fa-house"></i> Página Inicial
+                </a>
+                <a href="../index.html#sobre" class="navbar__tab">
+                    <i class="fa-solid fa-code"></i> Sobre
+                </a>
+                <a href="./" class="navbar__tab is-active" aria-current="page">
+                    <i class="fa-solid fa-laptop-code"></i> Projetos
+                </a>
+                <a href="../index.html#certificados" class="navbar__tab">
+                    <i class="fa-solid fa-award"></i> Certificados
+                </a>
+                <a href="../index.html#contatos" class="navbar__tab">
+                    <i class="fa-regular fa-envelope"></i> Contatos
+                </a>
+            </div>
+
+            <a href="../index.html#contatos" class="navbar__button">
+                <i class="fa-regular fa-paper-plane"></i> Contrate-me
+            </a>
+
+            <button class="navbar__toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= TODOS OS PROJETOS ================= -->
+    <main id="main">
+        <div class="projetos">
+
+            <!-- ================= TOPO ================= -->
+            <header class="projetos__topo">
+                <div class="projetos__intro">
+                    <p class="projetos__eyebrow">Meus projetos</p>
+                    <h1 class="projetos__titulo">Projetos que <span>desenvolvi.</span></h1>
+                    <p class="projetos__descricao">
+                        Uma coleção de experiências, aprendizados e soluções
+                        construídas ao longo da minha jornada na tecnologia.
+                    </p>
+
+                    <!-- Filtros: o data-filtro precisa bater com as palavras do data-categorias dos cards -->
+                    <div class="projetos__filtros" role="group" aria-label="Filtrar projetos">
+                        <button type="button" class="projetos__filtro is-active" data-filtro="todos" aria-pressed="true">Todos</button>
+                        <button type="button" class="projetos__filtro" data-filtro="web" aria-pressed="false">Desenvolvimento Web</button>
+                        <button type="button" class="projetos__filtro" data-filtro="python" aria-pressed="false">Python</button>
+                        <button type="button" class="projetos__filtro" data-filtro="academico" aria-pressed="false">Acadêmicos</button>
+                        <button type="button" class="projetos__filtro" data-filtro="coletivo" aria-pressed="false">Coletivos</button>
+                    </div>
+                </div>
+
+                <!-- Notebook desenhado em SVG: não precisa de imagem -->
+                <div class="projetos__ilustracao" aria-hidden="true">
+                    <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="tela" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#3A1A7A"/>
+                                <stop offset="1" stop-color="#1A0B45"/>
+                            </linearGradient>
+                            <linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#7B2FD0"/>
+                                <stop offset="1" stop-color="#4B1A9A"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="190" cy="120" r="118" fill="none" stroke="#E51CAF" stroke-opacity=".35" stroke-width="1.5"/>
+                        <polygon points="118,28 284,46 262,160 96,142" fill="#9B4BFF"/>
+                        <polygon points="126,38 274,54 254,150 106,134" fill="url(#tela)"/>
+                        <text x="190" y="104" text-anchor="middle" fill="#C77DFF" font-family="DM Sans, sans-serif" font-size="40" font-weight="700" transform="rotate(6 190 104) skewX(-8)">&lt;/&gt;</text>
+                        <polygon points="96,142 262,160 300,196 128,180" fill="url(#base)"/>
+                        <polygon points="128,180 300,196 298,204 126,188" fill="#3A1280"/>
+                        <polygon points="150,158 236,167 248,180 160,171" fill="#5E22B5"/>
+                    </svg>
+                </div>
+            </header>
+
+            <!-- ================= CARDS ================= -->
+            <div class="projetos__lista" id="lista-projetos">
+
+                <!-- 1. PORTFÓLIO TURMA 130 -->
+                <article class="projeto" data-status="concluido" data-categorias="web coletivo">
+                    <div class="projeto__imagem">
+                        <span class="projeto__status projeto__status--concluido"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Concluído</span>
+                        <img src="../img/Portifolio_Ofc_130.jpg" alt="Página inicial do portfólio da Turma 130" loading="lazy">
+                    </div>
+                    <div class="projeto__conteudo">
+                        <span class="projeto__tag"><i class="bi bi-people-fill" aria-hidden="true"></i> Projeto coletivo</span>
+                        <h2 class="projeto__nome">Portfólio — Turma 130</h2>
+                        <p class="projeto__texto">Site da turma reunindo informações, trajetória e projetos do curso.</p>
+                        <ul class="projeto__tecnologias" aria-label="Tecnologias">
+                            <li>HTML</li><li>CSS</li><li>Bootstrap</li>
+                        </ul>
+                        <div class="projeto__links">
+                            <!-- Troque os # pelos links reais -->
+                            <a href="#" target="_blank" rel="noopener" class="projeto__link">Ver projeto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            <a href="#" target="_blank" rel="noopener" class="projeto__github"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. O ANALISTA -->
+                <article class="projeto" data-status="concluido" data-categorias="web">
+                    <div class="projeto__imagem">
+                        <span class="projeto__status projeto__status--concluido"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Concluído</span>
+                        <img src="../img/O_Analista.jpg" alt="Página do projeto O Analista – Arquivos de Vilões" loading="lazy">
+                    </div>
+                    <div class="projeto__conteudo">
+                        <span class="projeto__tag"><i class="bi bi-person-fill" aria-hidden="true"></i> Projeto individual</span>
+                        <h2 class="projeto__nome">O Analista — Arquivos de Vilões</h2>
+                        <p class="projeto__texto">Uma página temática sobre personagens fictícios.</p>
+                        <ul class="projeto__tecnologias" aria-label="Tecnologias">
+                            <li>HTML</li><li>CSS</li><li>JavaScript</li>
+                        </ul>
+                        <div class="projeto__links">
+                            <a href="#" target="_blank" rel="noopener" class="projeto__link">Ver projeto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            <a href="#" target="_blank" rel="noopener" class="projeto__github"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. BINGO -->
+                <article class="projeto" data-status="concluido" data-categorias="web academico">
+                    <div class="projeto__imagem">
+                        <span class="projeto__status projeto__status--concluido"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Concluído</span>
+                        <img src="../img/bingo-uc2.png" alt="Tela do projeto Bingo Grupo 4" loading="lazy">
+                    </div>
+                    <div class="projeto__conteudo">
+                        <span class="projeto__tag"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Projeto acadêmico</span>
+                        <h2 class="projeto__nome">Bingo Grupo 4 — Transforme-se</h2>
+                        <p class="projeto__texto">Um jogo de bingo desenvolvido para o programa Transforme-se.</p>
+                        <ul class="projeto__tecnologias" aria-label="Tecnologias">
+                            <li>HTML</li><li>CSS</li><li>JavaScript</li>
+                        </ul>
+                        <div class="projeto__links">
+                            <a href="../404.html" class="projeto__link">Ver projeto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            <a href="#" target="_blank" rel="noopener" class="projeto__github"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. UC4 -->
+                <article class="projeto" data-status="concluido" data-categorias="web academico">
+                    <div class="projeto__imagem">
+                        <span class="projeto__status projeto__status--concluido"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Concluído</span>
+                        <img src="../img/Portifolio-u4-eq5.png" alt="Tela do portfólio da equipe UC4" loading="lazy">
+                    </div>
+                    <div class="projeto__conteudo">
+                        <span class="projeto__tag"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Projeto acadêmico</span>
+                        <h2 class="projeto__nome">UC4 — Desenvolvedor Front-End</h2>
+                        <p class="projeto__texto">Uma landing page moderna com foco em tecnologia.</p>
+                        <ul class="projeto__tecnologias" aria-label="Tecnologias">
+                            <li>HTML</li><li>CSS</li><li>JavaScript</li>
+                        </ul>
+                        <div class="projeto__links">
+                            <a href="https://portifolio-uc4.caiocesarc200.workers.dev/" target="_blank" rel="noopener" class="projeto__link">Ver projeto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            <a href="#" target="_blank" rel="noopener" class="projeto__github"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Para mudar o status: troque o data-status e a etiqueta projeto__status do card -->
+
+                <!-- 5. SISTEMA DE ESTOQUE (sem print: ícone no lugar da imagem) -->
+                <article class="projeto" data-status="desenvolvimento" data-categorias="python academico">
+                    <div class="projeto__imagem projeto__imagem--icone">
+                        <span class="projeto__status projeto__status--desenvolvimento"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Em desenvolvimento</span>
+                        <i class="bi bi-box-seam-fill" aria-hidden="true"></i>
+                        <span>Controle de Estoque</span>
+                    </div>
+                    <div class="projeto__conteudo">
+                        <span class="projeto__tag"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Projeto acadêmico</span>
+                        <h2 class="projeto__nome">Sistema de Estoque</h2>
+                        <p class="projeto__texto">Sistema simples de controle de estoque com testes em Python.</p>
+                        <ul class="projeto__tecnologias" aria-label="Tecnologias">
+                            <li>Python</li><li>Pytest</li><li>SQL</li>
+                        </ul>
+                        <div class="projeto__links">
+                            <span class="projeto__em-breve">Em breve</span>
+                            <a href="#" target="_blank" rel="noopener" class="projeto__github"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. CATÁLOGO ONLINE (sem print: ícone no lugar da imagem) -->
+                <article class="projeto" data-status="desenvolvimento" data-categorias="web coletivo">
+                    <div class="projeto__imagem projeto__imagem--icone">
+                        <span class="projeto__status projeto__status--desenvolvimento"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Em desenvolvimento</span>
+                        <i class="bi bi-cart3" aria-hidden="true"></i>
+                    </div>
+                    <div class="projeto__conteudo">
+                        <span class="projeto__tag"><i class="bi bi-people-fill" aria-hidden="true"></i> Projeto coletivo</span>
+                        <h2 class="projeto__nome">Catálogo Online</h2>
+                        <p class="projeto__texto">Catálogo de produtos com interface intuitiva e responsiva.</p>
+                        <ul class="projeto__tecnologias" aria-label="Tecnologias">
+                            <li>HTML</li><li>CSS</li><li>JavaScript</li>
+                        </ul>
+                        <div class="projeto__links">
+                            <span class="projeto__em-breve">Em breve</span>
+                            <a href="#" target="_blank" rel="noopener" class="projeto__github"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <p class="projetos__vazio" hidden>Nenhum projeto nesta categoria ainda.</p>
+            </div>
+
+            <!-- ================= CHAMADA ================= -->
+            <div class="projetos__cta">
+                <i class="bi bi-rocket-takeoff projetos__cta-icone" aria-hidden="true"></i>
+                <div class="projetos__cta-texto">
+                    <h3>Gostou dos meus projetos?</h3>
+                    <p>Vamos transformar suas ideias em realidade!</p>
+                </div>
+                <a href="../index.html#contatos" class="projetos__cta-botao">
+                    Contrate-me <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="site-footer">
+        <p>Copyright — © 2026 Eduarda Santana. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Script só desta página: filtros e menu do celular.
+         Não usa o main/script.js, porque ele carrega as seções da página inicial. -->
+    <script>
+        // FILTROS
+        var botoes = document.querySelectorAll('.projetos__filtro');
+        var cards = document.querySelectorAll('.projeto');
+        var vazio = document.querySelector('.projetos__vazio');
+
+        botoes.forEach(function (botao) {
+            botao.addEventListener('click', function () {
+                var filtro = botao.dataset.filtro;
+
+                botoes.forEach(function (b) {
+                    b.classList.remove('is-active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
+                botao.classList.add('is-active');
+                botao.setAttribute('aria-pressed', 'true');
+
+                var visiveis = 0;
+                cards.forEach(function (card) {
+                    var categorias = card.dataset.categorias.split(' ');
+                    var mostrar = filtro === 'todos' || categorias.includes(filtro);
+                    card.hidden = !mostrar;
+                    if (mostrar) visiveis++;
+                });
+
+                vazio.hidden = visiveis > 0;
+            });
+        });
+
+        // MENU DO CELULAR
+        var toggle = document.getElementById('navToggle');
+        var tabs = document.getElementById('navTabs');
+
+        toggle.addEventListener('click', function () {
+            var aberto = tabs.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', aberto);
+        });
+    </script>
+</body>
+</html>

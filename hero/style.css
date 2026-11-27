@@ -5,14 +5,16 @@
 ========================= */
 
 .hero {
-    min-height: calc(100vh - 110px);
+    max-width: var(--largura-max);
+    margin: 0 auto;
+    min-height: calc(100svh - 110px);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 40px;
-    padding: 55px 5.5%;
-    color: #FFFFFF;
-    font-family: "DM Sans", sans-serif;
+    gap: clamp(24px, 4vw, 64px);
+    padding: var(--espaco-vertical) var(--espaco-lateral);
+    color: var(--branco);
+    font-family: var(--font-principal);
 }
 
 /* =========================

@@ -1,0 +1,450 @@
+/* =========================
+   PÁGINA "TODOS OS PROJETOS"
+   Este arquivo carrega depois de projetos/style.css,
+   então as regras daqui ganham das da página inicial.
+========================= */
+
+/* O conteúdo ocupa pelo menos a tela toda, para o rodapé não subir */
+body[data-pagina="todos-projetos"] main {
+    min-height: calc(100svh - 110px - 60px);
+}
+
+/* =========================
+   SEÇÃO
+========================= */
+
+/* Desfaz o grid de 2 colunas (projetos + serviços) da página inicial */
+.projetos {
+    display: block;
+    max-width: var(--largura-max, 1320px);
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 48px) var(--espaco-lateral, 30px) var(--espaco-vertical, 48px);
+    color: var(--branco);
+    font-family: var(--font-principal);
+}
+
+/* =========================
+   TOPO: TEXTO + NOTEBOOK
+========================= */
+
+.projetos__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 36px;
+}
+
+.projetos__intro {
+    flex: 1;
+    max-width: 720px;
+}
+
+.projetos__eyebrow {
+    color: var(--rosa-principal);
+    margin-bottom: 10px;
+}
+
+.projetos__titulo {
+    margin-bottom: 14px;
+    font-size: var(--fonte-titulo, clamp(30px, 3.6vw, 48px));
+}
+
+.projetos__descricao {
+    max-width: 520px;
+    margin: 0 0 28px;
+    font-size: var(--fonte-texto, clamp(15px, 1.15vw, 17px));
+}
+
+.projetos__ilustracao {
+    width: clamp(200px, 24vw, 320px);
+    flex-shrink: 0;
+}
+
+.projetos__ilustracao svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* =========================
+   FILTROS
+========================= */
+
+.projetos__filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.projetos__filtro {
+    padding: 10px 20px;
+
+    background: transparent;
+    border: 1px solid rgba(232, 221, 245, 0.45);
+    border-radius: 30px;
+    color: var(--branco);
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition: background var(--transicao), border-color var(--transicao);
+}
+
+.projetos__filtro:hover {
+    border-color: var(--rosa-principal);
+    background: rgba(229, 28, 175, 0.10);
+}
+
+.projetos__filtro.is-active {
+    background: var(--rosa-principal);
+    border-color: var(--rosa-principal);
+}
+
+/* =========================
+   LISTA DE CARDS
+========================= */
+
+.projetos__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    scroll-margin-top: 120px;
+}
+
+.projetos__vazio {
+    grid-column: 1 / -1;
+    padding: 40px 0;
+    color: var(--lavanda);
+    text-align: center;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.projeto {
+    display: grid;
+    grid-template-columns: minmax(140px, 38%) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    padding: 20px;
+
+    background: rgba(60, 30, 110, 0.35);
+    border: 1px solid rgba(150, 95, 230, 0.35);
+    border-radius: 18px;
+
+    transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.projeto:hover {
+    border-color: var(--rosa-principal);
+    box-shadow: 0 0 22px rgba(229, 28, 175, 0.18);
+}
+
+/* Necessário para o filtro: o display: grid acima anularia o atributo hidden */
+.projeto[hidden],
+.projetos__vazio[hidden],
+.projetos__paginacao[hidden] {
+    display: none;
+}
+
+/* IMAGEM (desfaz o tamanho fixo da página inicial) */
+
+.projeto .projeto__imagem {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--roxo-menu);
+}
+
+.projeto .projeto__imagem img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+/* Projetos sem print: ícone no lugar da imagem */
+
+.projeto .projeto__imagem--icone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background:
+        radial-gradient(circle at 50% 40%, rgba(229, 28, 175, 0.22), transparent 65%),
+        #1a0d42;
+
+    color: var(--rosa-principal);
+    font-size: clamp(40px, 4vw, 60px);
+}
+
+.projeto__imagem--icone span {
+    color: var(--branco);
+    font-size: clamp(16px, 1.4vw, 20px);
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+}
+
+/* CONTEÚDO */
+
+.projeto .projeto__conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 0;
+}
+
+.projeto .projeto__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+
+    background: rgba(140, 40, 200, 0.45);
+    border-radius: 20px;
+    color: var(--branco);
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.projeto .projeto__nome {
+    margin: 0;
+    font-size: clamp(17px, 1.4vw, 20px);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.projeto .projeto__texto {
+    margin: 0;
+    color: var(--lavanda);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* TECNOLOGIAS */
+
+.projeto__tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.projeto__tecnologias li {
+    padding: 4px 12px;
+    border: 1px solid rgba(150, 95, 230, 0.55);
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* LINKS */
+
+.projeto__links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 4px;
+}
+
+.projeto .projeto__link,
+.projeto__github {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.projeto .projeto__link {
+    color: var(--rosa-principal);
+}
+
+/* Na página inicial esse ::after deixa o card todo clicável;
+   aqui cada card tem dois links, então ele precisa sair */
+.projeto .projeto__link::after {
+    content: none;
+}
+
+.projeto .projeto__link i {
+    transition: transform var(--transicao);
+}
+
+.projeto .projeto__link:hover i {
+    transform: translateX(4px);
+}
+
+/* Linha vertical entre os dois links */
+.projeto__github {
+    padding-left: 18px;
+    border-left: 1px solid rgba(232, 221, 245, 0.35);
+    color: var(--branco);
+    transition: color var(--transicao);
+}
+
+.projeto__github:hover {
+    color: var(--rosa-principal);
+}
+
+/* =========================
+   STATUS DO PROJETO (Concluído / Em desenvolvimento)
+========================= */
+
+/* A etiqueta fica no canto da imagem */
+.projeto .projeto__imagem {
+    position: relative;
+}
+
+.projeto .projeto__status {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+
+    background: rgba(13, 7, 43, 0.88);
+    border: 1px solid currentColor;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.projeto .projeto__status--concluido {
+    color: #5BE3A4;
+}
+
+.projeto .projeto__status--desenvolvimento {
+    color: #FFC857;
+}
+
+/* No lugar do "Ver projeto" enquanto o projeto não está pronto */
+.projeto__em-breve {
+    color: var(--roxo-texto, #BDB5DF);
+    font-size: 15px;
+    font-weight: 500;
+    font-style: italic;
+}
+
+/* =========================
+   PAGINAÇÃO (os botões são criados pelo script.js)
+========================= */
+
+.projetos__paginacao {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.projetos__pagina {
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: 1px solid rgba(232, 221, 245, 0.45);
+    border-radius: 50%;
+    color: var(--branco);
+
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.projetos__pagina:hover {
+    border-color: var(--rosa-principal);
+}
+
+.projetos__pagina[aria-current="page"] {
+    background: var(--rosa-principal);
+    border-color: var(--rosa-principal);
+}
+
+/* =========================
+   CHAMADA FINAL
+========================= */
+
+.projetos .projetos__cta {
+    margin-top: 36px;
+    padding: 24px 32px;
+    border-radius: 24px;
+}
+
+.projetos__cta-icone {
+    padding-right: 24px;
+    border-right: 1px solid rgba(232, 221, 245, 0.25);
+}
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+.projetos button:focus-visible {
+    outline: 2px solid var(--rosa-principal);
+    outline-offset: 3px;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+/* Notebook e tablet: um card por linha */
+@media (max-width: 1100px) {
+    .projetos__lista {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .projetos__ilustracao {
+        display: none;
+    }
+
+    .projetos__cta-icone {
+        padding-right: 0;
+        border-right: none;
+    }
+}
+
+/* Celular pequeno: imagem em cima, texto embaixo */
+@media (max-width: 560px) {
+    .projeto {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 14px;
+    }
+
+    .projeto .projeto__imagem {
+        aspect-ratio: 16 / 9;
+    }
+
+    .projetos__filtro {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}

@@ -35,6 +35,21 @@
     --font-principal: 'DM Sans', sans-serif;
     --font-destaque: 'Cormorant Garamond', serif;
 
+    /* Tamanhos de fonte: clamp(mínimo, ideal, máximo) */
+    --fonte-nome: clamp(38px, 5.2vw, 76px);
+    --fonte-titulo: clamp(30px, 3.2vw, 44px);
+    --fonte-subtitulo: clamp(18px, 1.8vw, 24px);
+    --fonte-texto: clamp(15px, 1.15vw, 17px);
+    --fonte-pequena: 14px;
+
+    /* =========================
+       LAYOUT
+    ========================= */
+
+    --largura-max: 1320px;
+    --espaco-lateral: 30px;
+    --espaco-vertical: clamp(32px, 5vw, 64px);
+
     /* =========================
        ELEMENTOS
     ========================= */

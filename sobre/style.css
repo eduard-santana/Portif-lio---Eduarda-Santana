@@ -4,9 +4,9 @@
 ========================= */
 
 .sobre {
-    min-height: calc(100vh - 100px);
-    padding: 35px 45px 40px;
-    max-width: 1200px;
+    min-height: calc(100svh - 110px);
+    padding: var(--espaco-vertical) var(--espaco-lateral);
+    max-width: var(--largura-max);
     margin: 0 auto;
     position: relative;
 }
