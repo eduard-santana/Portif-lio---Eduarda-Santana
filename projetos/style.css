@@ -171,9 +171,13 @@
 /* IMAGEM */
 
 .projeto__imagem {
-    min-height: 150px;
+     width: 110px;
+    height: 100px;
+    min-height: 100px;
+    flex-shrink: 0;
+
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--roxo-menu);
 }
 
